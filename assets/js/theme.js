@@ -3,7 +3,7 @@
 (function () {
   var KEY = "cb-theme";
   var COLORS = { light: "#ffffff", dark: "#0a0a0b" };
-  var ICON_V = "3";
+  var ICON_V = "4";
   function get() {
     try { return localStorage.getItem(KEY) || "light"; } catch (e) { return "light"; }
   }

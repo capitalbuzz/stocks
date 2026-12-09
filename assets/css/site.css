@@ -20,9 +20,9 @@ html:root {
   --page: #ffffff; --surface: #ffffff; --alt: #f8f8f7; --hover: #f5f5f4; --pane: #f8f8f7;
   --ink: #0a0a0a; --muted: #5c5c59;
   --accent: #d4152a; --focus: #d4152a; --accent-ink: #ffffff; --accent-hover: #a80f20; --accent-line: rgba(212, 21, 42, 0.45); --active-bg: rgba(212, 21, 42, 0.07);
-  --saber-core: rgba(212, 21, 42, 0.50); --bolt-glow: rgba(212, 21, 42, 0.12); --saber-reach: 30px; --saber-core-w: 1px;
-  --saber-glow-h: linear-gradient(to bottom, rgba(212, 21, 42, 0.26) 0%, rgba(212, 21, 42, 0.208) 6%, rgba(212, 21, 42, 0.146) 15%, rgba(212, 21, 42, 0.091) 28%, rgba(212, 21, 42, 0.049) 45%, rgba(212, 21, 42, 0.021) 65%, rgba(212, 21, 42, 0.007) 82%, rgba(212, 21, 42, 0.0) 100%);
-  --saber-glow-v: linear-gradient(to right, rgba(212, 21, 42, 0.26) 0%, rgba(212, 21, 42, 0.208) 6%, rgba(212, 21, 42, 0.146) 15%, rgba(212, 21, 42, 0.091) 28%, rgba(212, 21, 42, 0.049) 45%, rgba(212, 21, 42, 0.021) 65%, rgba(212, 21, 42, 0.007) 82%, rgba(212, 21, 42, 0.0) 100%);
+  --saber-core: rgba(212, 21, 42, 0.50); --bolt-glow: rgba(212, 21, 42, 0.12); --saber-reach: 26px; --saber-core-w: 1px;
+  --saber-glow-h: linear-gradient(to bottom, rgba(212, 21, 42, 0.221) 0%, rgba(212, 21, 42, 0.177) 6%, rgba(212, 21, 42, 0.124) 15%, rgba(212, 21, 42, 0.077) 28%, rgba(212, 21, 42, 0.042) 45%, rgba(212, 21, 42, 0.018) 65%, rgba(212, 21, 42, 0.006) 82%, rgba(212, 21, 42, 0.0) 100%);
+  --saber-glow-v: linear-gradient(to right, rgba(212, 21, 42, 0.221) 0%, rgba(212, 21, 42, 0.177) 6%, rgba(212, 21, 42, 0.124) 15%, rgba(212, 21, 42, 0.077) 28%, rgba(212, 21, 42, 0.042) 45%, rgba(212, 21, 42, 0.018) 65%, rgba(212, 21, 42, 0.006) 82%, rgba(212, 21, 42, 0.0) 100%);
   --line: rgba(10, 10, 10, 0.10); --line-strong: rgba(10, 10, 10, 0.16); --hair: 1px;
   --up: #137333; --down: #b3261e; --range: #5c5c59;
   --pill-bull: rgba(19, 115, 51, 0.10); --pill-bear: rgba(179, 38, 30, 0.09); --pill-rng: rgba(10, 10, 10, 0.06);
@@ -38,9 +38,9 @@ html[data-theme="dark"]:root {
   --page: #0a0a0b; --surface: #121214; --alt: #0f0f11; --hover: #17171a; --pane: #121214;
   --ink: #f5f5f4; --muted: #a1a1a6;
   --accent: #ff2a3d; --focus: #ff2a3d; --accent-ink: #0a0a0b; --accent-hover: #ff6b78; --accent-line: rgba(255, 42, 61, 0.55); --active-bg: rgba(255, 42, 61, 0.13);
-  --saber-core: rgba(255, 176, 184, 0.62); --bolt-glow: rgba(255, 42, 61, 0.30); --saber-reach: 30px; --saber-core-w: 1px;
-  --saber-glow-h: linear-gradient(to bottom, rgba(255, 42, 61, 0.5) 0%, rgba(255, 42, 61, 0.4) 6%, rgba(255, 42, 61, 0.28) 15%, rgba(255, 42, 61, 0.175) 28%, rgba(255, 42, 61, 0.095) 45%, rgba(255, 42, 61, 0.04) 65%, rgba(255, 42, 61, 0.013) 82%, rgba(255, 42, 61, 0.0) 100%);
-  --saber-glow-v: linear-gradient(to right, rgba(255, 42, 61, 0.5) 0%, rgba(255, 42, 61, 0.4) 6%, rgba(255, 42, 61, 0.28) 15%, rgba(255, 42, 61, 0.175) 28%, rgba(255, 42, 61, 0.095) 45%, rgba(255, 42, 61, 0.04) 65%, rgba(255, 42, 61, 0.013) 82%, rgba(255, 42, 61, 0.0) 100%);
+  --saber-core: rgba(255, 176, 184, 0.62); --bolt-glow: rgba(255, 42, 61, 0.30); --saber-reach: 26px; --saber-core-w: 1px;
+  --saber-glow-h: linear-gradient(to bottom, rgba(255, 42, 61, 0.425) 0%, rgba(255, 42, 61, 0.34) 6%, rgba(255, 42, 61, 0.238) 15%, rgba(255, 42, 61, 0.149) 28%, rgba(255, 42, 61, 0.081) 45%, rgba(255, 42, 61, 0.034) 65%, rgba(255, 42, 61, 0.011) 82%, rgba(255, 42, 61, 0.0) 100%);
+  --saber-glow-v: linear-gradient(to right, rgba(255, 42, 61, 0.425) 0%, rgba(255, 42, 61, 0.34) 6%, rgba(255, 42, 61, 0.238) 15%, rgba(255, 42, 61, 0.149) 28%, rgba(255, 42, 61, 0.081) 45%, rgba(255, 42, 61, 0.034) 65%, rgba(255, 42, 61, 0.011) 82%, rgba(255, 42, 61, 0.0) 100%);
   --line: rgba(255, 255, 255, 0.09); --line-strong: rgba(255, 255, 255, 0.15);
   --up: #4cc774; --down: #ff7b7b; --range: #a1a1a6;
   --pill-bull: rgba(76, 199, 116, 0.14); --pill-bear: rgba(255, 123, 123, 0.14); --pill-rng: rgba(255, 255, 255, 0.07);
@@ -225,7 +225,7 @@ html:root {
   input, select, textarea { font-size: 16px; }
 }
 /* Red theme: lightsaber structural dividers. Only the top bar edge and the sidebar edge glow: a hairline core plus a smooth gradient halo
-   (--saber-reach, 30px, about half of round 10). Table rows and card hairlines stay neutral. */
+   (--saber-reach, 26px). Table rows and card hairlines stay neutral. */
 .topbar, .bar { isolation: isolate; border-bottom-color: transparent; }
 .topbar::after, .bar::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: calc(var(--saber-core-w) * -1); height: var(--saber-core-w); z-index: -1; pointer-events: none;
