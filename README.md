@@ -10,11 +10,11 @@ robots.txt  .nojekyll
 assets/css/site.css     shell styles (briefs do not use it). Red theme: accent #d4152a (light) / #ff2a3d (dark); only the top bar edge glows (lightsaber), see the saber-* tokens: hairline core (0.5px on 2x screens) and a smooth one-sided gradient halo reaching 30px
 assets/js/theme.js      light/dark theme (localStorage "cb-theme")
 assets/js/site.js       loads briefs/index.json, sorts newest first, injects a brief
-assets/img/favicon-{dark,light}-bolt.svg  tab favicon bolts (Phosphor "lightning", MIT), transparent background.
+assets/img/favicon-{dark,light}-bolt.svg  tab favicons: the C/B monogram bolt (hinted small-size path), transparent background.
                         Opposite of the site theme: dark (black) bolt on light, light (white) bolt on dark.
                         OS media-query link pair before JS; theme.js pins them to the chosen cb-theme
-assets/img/favicon-{dark,light}-bolt-32.png/.ico  matching transparent 32px PNG and ICO fallbacks
-apple-touch-icon.png (180), icon-192/512.png  home-screen icons (unchanged, opaque)
+assets/img/favicon-{dark,light}-bolt-32.png/.ico  matching transparent 32px PNG and ICO (16/32/48) fallbacks; the 16px ICO frame is the solid bolt silhouette (letters are illegible at 16px)
+apple-touch-icon.png (180), icon-192/512.png  home-screen icons: black monogram on an opaque white tile
 In-page bolt (navbar): same Phosphor lightning silhouette with inner negative cutouts,
                         the C and B are inset copies of the bolt's own outline (even stroke with optical correction on the flatter edges, small corner radii, tighter at the tips). The navbar bolt uses a hinted small-size path (same silhouette, heavier inset) and the hero uses the full-detail path. Every letter edge is parallel to a bolt edge. Tab favicons stay plain.
 site.webmanifest        minimal manifest (icons 192/512)
