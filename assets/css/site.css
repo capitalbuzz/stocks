@@ -17,18 +17,24 @@ html:root {
   color-scheme: light;
   --font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-title: "Oxanium", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --page: #ffffff; --surface: #ffffff; --alt: #f8f8f7; --hover: #f5f5f4; --pane: #f8f8f7;
-  --ink: #0a0a0a; --muted: #5c5c59;
-  --accent: #d4152a; --focus: #d4152a; --accent-ink: #ffffff; --accent-hover: #a80f20; --accent-line: rgba(212, 21, 42, 0.45); --active-bg: rgba(212, 21, 42, 0.07);
-  --saber-core: rgba(212, 21, 42, 0.50); --bolt-glow: rgba(212, 21, 42, 0.12); --saber-reach: 26px; --saber-core-w: 1px;
-  --saber-glow-h: linear-gradient(to bottom, rgba(212, 21, 42, 0.221) 0%, rgba(212, 21, 42, 0.177) 6%, rgba(212, 21, 42, 0.124) 15%, rgba(212, 21, 42, 0.077) 28%, rgba(212, 21, 42, 0.042) 45%, rgba(212, 21, 42, 0.018) 65%, rgba(212, 21, 42, 0.006) 82%, rgba(212, 21, 42, 0.0) 100%);
-  --saber-glow-v: linear-gradient(to right, rgba(212, 21, 42, 0.221) 0%, rgba(212, 21, 42, 0.177) 6%, rgba(212, 21, 42, 0.124) 15%, rgba(212, 21, 42, 0.077) 28%, rgba(212, 21, 42, 0.042) 45%, rgba(212, 21, 42, 0.018) 65%, rgba(212, 21, 42, 0.006) 82%, rgba(212, 21, 42, 0.0) 100%);
+  --page: #f3f4f6; --surface: #fafbfc; --alt: #ebedf0; --hover: #e5e7eb; --pane: #ebedf0;
+  --ink: #141416; --muted: #55585f;
+  /* One red: oklch hue 24.1 for every step. Steps are max-chroma at each lightness. All reds below derive from these. */
+  --red-50: #fff2f0; --red-100: #ffe4e1; --red-200: #ffc8c3; --red-300: #ffa09a; --red-400: #ff716d;
+  --red-500: #ff2b3c; --red-600: #d00025; --red-700: #a7001c; --red-800: #810013; --red-900: #5c000b;
+  --red-500-rgb: 255 43 60; --red-600-rgb: 208 0 37;
+  --accent: var(--red-600); --focus: var(--red-600); --accent-rgb: var(--red-600-rgb); --accent-ink: #ffffff; --accent-hover: var(--red-700);
+  --accent-line: rgb(var(--accent-rgb) / 0.40); --active-bg: rgb(var(--accent-rgb) / 0.07);
+  --pill-bg: rgb(var(--accent-rgb) / 0.06); --pill-border: rgb(var(--accent-rgb) / 0.38); --pill-glow: 0 0 0 3px rgb(var(--accent-rgb) / 0.05), 0 0 12px 1px rgb(var(--accent-rgb) / 0.10);
+  --saber-core: rgb(var(--accent-rgb) / 0.50); --bolt-glow: rgb(var(--accent-rgb) / 0.12); --saber-reach: 26px; --saber-core-w: 1px;
+  --saber-glow-h: linear-gradient(to bottom, rgb(var(--accent-rgb) / 0.221) 0%, rgb(var(--accent-rgb) / 0.177) 6%, rgb(var(--accent-rgb) / 0.124) 15%, rgb(var(--accent-rgb) / 0.077) 28%, rgb(var(--accent-rgb) / 0.042) 45%, rgb(var(--accent-rgb) / 0.018) 65%, rgb(var(--accent-rgb) / 0.006) 82%, rgb(var(--accent-rgb) / 0.0) 100%);
+  --saber-glow-v: linear-gradient(to right, rgb(var(--accent-rgb) / 0.221) 0%, rgb(var(--accent-rgb) / 0.177) 6%, rgb(var(--accent-rgb) / 0.124) 15%, rgb(var(--accent-rgb) / 0.077) 28%, rgb(var(--accent-rgb) / 0.042) 45%, rgb(var(--accent-rgb) / 0.018) 65%, rgb(var(--accent-rgb) / 0.006) 82%, rgb(var(--accent-rgb) / 0.0) 100%);
   --line: rgba(10, 10, 10, 0.10); --line-strong: rgba(10, 10, 10, 0.16); --hair: 1px;
-  --up: #137333; --down: #b3261e; --range: #5c5c59;
-  --pill-bull: rgba(19, 115, 51, 0.10); --pill-bear: rgba(179, 38, 30, 0.09); --pill-rng: rgba(10, 10, 10, 0.06);
-  --bg: #ffffff; --tip: #ffffff; --shadow: 0 8px 24px rgba(10, 10, 10, 0.10);
+  --up: #137333; --down: #ac2f32; --range: #55585f;
+  --pill-bull: rgba(19, 115, 51, 0.10); --pill-bear: rgb(172 47 50 / 0.09); --pill-rng: rgba(10, 10, 10, 0.06);
+  --bg: #f3f4f6; --tip: #fafbfc; --shadow: 0 8px 24px rgba(10, 10, 10, 0.10);
   --card-shadow: 0 1px 2px rgba(10, 10, 10, 0.04);
-  --chip: transparent; --chip-on: #0a0a0a; --chip-on-ink: #ffffff; --bar: rgba(255, 255, 255, 0.82);
+  --chip: transparent; --chip-on: #0a0a0a; --chip-on-ink: #fafbfc; --bar: rgba(243, 244, 246, 0.84);
   --hero-glow: radial-gradient(48% 40% at 50% 46%, rgba(10, 10, 10, 0.05), transparent 72%);
   --radius: 8px; --radius-lg: 12px;
   --safe-l: max(16px, env(safe-area-inset-left)); --safe-r: max(16px, env(safe-area-inset-right));
@@ -37,13 +43,15 @@ html[data-theme="dark"]:root {
   color-scheme: dark;
   --page: #0a0a0b; --surface: #121214; --alt: #0f0f11; --hover: #17171a; --pane: #121214;
   --ink: #f5f5f4; --muted: #a1a1a6;
-  --accent: #ff2a3d; --focus: #ff2a3d; --accent-ink: #0a0a0b; --accent-hover: #ff6b78; --accent-line: rgba(255, 42, 61, 0.55); --active-bg: rgba(255, 42, 61, 0.13);
-  --saber-core: rgba(255, 176, 184, 0.62); --bolt-glow: rgba(255, 42, 61, 0.30); --saber-reach: 26px; --saber-core-w: 1px;
-  --saber-glow-h: linear-gradient(to bottom, rgba(255, 42, 61, 0.425) 0%, rgba(255, 42, 61, 0.34) 6%, rgba(255, 42, 61, 0.238) 15%, rgba(255, 42, 61, 0.149) 28%, rgba(255, 42, 61, 0.081) 45%, rgba(255, 42, 61, 0.034) 65%, rgba(255, 42, 61, 0.011) 82%, rgba(255, 42, 61, 0.0) 100%);
-  --saber-glow-v: linear-gradient(to right, rgba(255, 42, 61, 0.425) 0%, rgba(255, 42, 61, 0.34) 6%, rgba(255, 42, 61, 0.238) 15%, rgba(255, 42, 61, 0.149) 28%, rgba(255, 42, 61, 0.081) 45%, rgba(255, 42, 61, 0.034) 65%, rgba(255, 42, 61, 0.011) 82%, rgba(255, 42, 61, 0.0) 100%);
+  --accent: var(--red-500); --focus: var(--red-500); --accent-rgb: var(--red-500-rgb); --accent-ink: #0a0a0b; --accent-hover: var(--red-400);
+  --accent-line: rgb(var(--accent-rgb) / 0.50); --active-bg: rgb(var(--accent-rgb) / 0.12);
+  --pill-bg: rgb(var(--accent-rgb) / 0.10); --pill-border: rgb(var(--accent-rgb) / 0.45); --pill-glow: 0 0 0 3px rgb(var(--accent-rgb) / 0.06), 0 0 14px 2px rgb(var(--accent-rgb) / 0.16);
+  --saber-core: rgb(from var(--red-200) r g b / 0.62); --bolt-glow: rgb(var(--accent-rgb) / 0.30);
+  --saber-glow-h: linear-gradient(to bottom, rgb(var(--accent-rgb) / 0.425) 0%, rgb(var(--accent-rgb) / 0.34) 6%, rgb(var(--accent-rgb) / 0.238) 15%, rgb(var(--accent-rgb) / 0.149) 28%, rgb(var(--accent-rgb) / 0.081) 45%, rgb(var(--accent-rgb) / 0.034) 65%, rgb(var(--accent-rgb) / 0.011) 82%, rgb(var(--accent-rgb) / 0.0) 100%);
+  --saber-glow-v: linear-gradient(to right, rgb(var(--accent-rgb) / 0.425) 0%, rgb(var(--accent-rgb) / 0.34) 6%, rgb(var(--accent-rgb) / 0.238) 15%, rgb(var(--accent-rgb) / 0.149) 28%, rgb(var(--accent-rgb) / 0.081) 45%, rgb(var(--accent-rgb) / 0.034) 65%, rgb(var(--accent-rgb) / 0.011) 82%, rgb(var(--accent-rgb) / 0.0) 100%);
   --line: rgba(255, 255, 255, 0.09); --line-strong: rgba(255, 255, 255, 0.15);
-  --up: #4cc774; --down: #ff7b7b; --range: #a1a1a6;
-  --pill-bull: rgba(76, 199, 116, 0.14); --pill-bear: rgba(255, 123, 123, 0.14); --pill-rng: rgba(255, 255, 255, 0.07);
+  --up: #4cc774; --down: #f48781; --range: #a1a1a6;
+  --pill-bull: rgba(76, 199, 116, 0.14); --pill-bear: rgb(244 135 129 / 0.14); --pill-rng: rgba(255, 255, 255, 0.07);
   --bg: #0a0a0b; --tip: #1a1a1d; --shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
   --card-shadow: none;
   --chip-on: #f5f5f4; --chip-on-ink: #0a0a0b; --bar: rgba(10, 10, 11, 0.78);
@@ -245,7 +253,7 @@ html:root {
 .notfound a:hover { color: var(--accent-hover); }
 
 .dates a:hover { color: var(--ink); background: var(--hover); border-color: var(--accent-line); }
-.dates a[aria-current="page"] { background: var(--active-bg); color: var(--ink); border-color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); }
+.dates a[aria-current="page"] { background: var(--pill-bg); color: var(--ink); border-color: var(--pill-border); box-shadow: var(--pill-glow); }
 #page .thesis { box-shadow: var(--card-shadow), -6px 0 16px -8px var(--accent-line); }
 
 @media (prefers-reduced-motion: reduce) {
