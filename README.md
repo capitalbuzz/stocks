@@ -14,7 +14,7 @@ assets/img/favicon.svg  bolt icon, SVG with light/dark media query (Phosphor "li
 assets/img/favicon-32.png, apple-touch-icon.png (180), icon-192/512.png  raster fallbacks rendered from the SVG
 favicon.ico             16/32/48 fallback for browsers that request /favicon.ico
 site.webmanifest        minimal manifest (icons 192/512)
-assets/fonts/           Inter (body) and Space Grotesk (titles), self-hosted
+assets/fonts/           Inter (body) and Oxanium (titles), self-hosted
 briefs/index.json       list of kept briefs
 briefs/YYYY-MM-DD.html  one self-contained HTML file per day
 ```
