@@ -6,9 +6,17 @@
   src: url("../fonts/inter-latin-var.woff2") format("woff2");
   font-weight: 100 900; font-style: normal; font-display: swap;
 }
+/* Space Grotesk: (c) The Space Grotesk Project Authors, SIL Open Font License 1.1. Titles only. Self-hosted, font-display: swap. */
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../fonts/space-grotesk-latin-var.woff2") format("woff2");
+  font-weight: 300 700; font-style: normal; font-display: swap;
+}
+
 html:root {
   color-scheme: light;
   --font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-title: "Space Grotesk", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --page: #ffffff; --surface: #ffffff; --alt: #f8f8f7; --hover: #f5f5f4; --pane: #f8f8f7;
   --ink: #0a0a0a; --muted: #5c5c59; --accent: #0a0a0a; --focus: #0a0a0a;
   --line: rgba(10, 10, 10, 0.10); --line-strong: rgba(10, 10, 10, 0.16); --hair: 1px;
@@ -18,7 +26,6 @@ html:root {
   --card-shadow: 0 1px 2px rgba(10, 10, 10, 0.04);
   --chip: transparent; --chip-on: #0a0a0a; --chip-on-ink: #ffffff; --bar: rgba(255, 255, 255, 0.82);
   --hero-glow: radial-gradient(48% 40% at 50% 46%, rgba(10, 10, 10, 0.05), transparent 72%);
-  --bolt-glow: drop-shadow(0 10px 22px rgba(10, 10, 10, 0.14));
   --radius: 8px; --radius-lg: 12px;
   --safe-l: max(16px, env(safe-area-inset-left)); --safe-r: max(16px, env(safe-area-inset-right));
 }
@@ -33,7 +40,6 @@ html[data-theme="dark"]:root {
   --card-shadow: none;
   --chip-on: #f5f5f4; --chip-on-ink: #0a0a0b; --bar: rgba(10, 10, 11, 0.78);
   --hero-glow: radial-gradient(46% 38% at 50% 44%, rgba(255, 255, 255, 0.09), transparent 72%);
-  --bolt-glow: drop-shadow(0 0 30px rgba(245, 245, 244, 0.24));
 }
 @media (min-resolution: 2dppx), (-webkit-min-device-pixel-ratio: 2) {
   html:root { --hair: 0.5px; }
@@ -83,9 +89,9 @@ html[data-theme="dark"] .icon-sun { display: block; }
 }
 .brand {
   display: flex; align-items: center; gap: 8px; flex: 0 0 auto; min-height: 44px;
-  font-size: 1rem; font-weight: 650; letter-spacing: -0.015em; text-decoration: none; color: inherit;
+  font-family: var(--font-title); font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; color: inherit;
 }
-.bolt { width: 1.05em; height: 1.05em; }
+.bar .bolt { width: 20px; height: 20px; shape-rendering: geometricPrecision; }
 .dates {
   display: flex; flex-direction: row; direction: ltr; align-items: center; gap: 4px;
   overflow-x: auto; min-width: 0; flex: 1; padding: 4px 2px; margin: 0 -2px;
@@ -106,7 +112,7 @@ html[data-theme="dark"] .icon-sun { display: block; }
 #page header, #page .tools, #page .theme-btn { display: none !important; }
 
 /* Injected brief: refresh via overrides so every brief (old and new) picks it up */
-#page h2 { font-family: var(--font); font-size: 0.92rem; font-weight: 600; letter-spacing: -0.01em; }
+#page h2 { font-family: var(--font-title); font-size: 0.95rem; font-weight: 600; letter-spacing: -0.005em; }
 #page .wrap {
   max-width: 1100px; padding: 16px max(24px, env(safe-area-inset-right)) calc(56px + env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
 }
@@ -151,7 +157,7 @@ html[data-theme="dark"] .icon-sun { display: block; }
 
 /* 404 */
 .notfound { max-width: 520px; margin: 14vh auto 0; padding: 0 var(--safe-r) 0 var(--safe-l); text-align: center; }
-.notfound h1 { font-size: 1.6rem; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 8px; }
+.notfound h1 { font-family: var(--font-title); font-size: 1.6rem; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 8px; }
 .notfound p { color: var(--muted); margin: 0 0 18px; }
 .notfound a { color: var(--ink); font-weight: 600; }
 
