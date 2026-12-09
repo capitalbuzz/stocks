@@ -10,11 +10,14 @@ robots.txt  .nojekyll
 assets/css/site.css     shell styles (briefs do not use it)
 assets/js/theme.js      light/dark theme (localStorage "cb-theme")
 assets/js/site.js       loads briefs/index.json, sorts newest first, injects a brief
-assets/img/favicon.svg  bolt icon, SVG with light/dark media query (Phosphor "lightning", MIT)
-assets/img/favicon-32.png, apple-touch-icon.png (180), icon-192/512.png  raster fallbacks rendered from the SVG
+assets/img/favicon-{dark,light}-bolt.svg  tab favicon bolts (Phosphor "lightning", MIT), transparent background.
+                        Opposite of the site theme: dark (black) bolt on light, light (white) bolt on dark.
+                        OS media-query link pair before JS; theme.js pins them to the chosen cb-theme
+assets/img/favicon-{dark,light}-bolt-32.png/.ico  matching transparent 32px PNG and ICO fallbacks
+apple-touch-icon.png (180), icon-192/512.png  home-screen icons (unchanged, opaque)
 favicon.ico             16/32/48 fallback for browsers that request /favicon.ico
 site.webmanifest        minimal manifest (icons 192/512)
-assets/fonts/           Inter (body) and Space Grotesk (titles), self-hosted
+assets/fonts/           Inter (body) and Oxanium (titles), self-hosted
 briefs/index.json       list of kept briefs
 briefs/YYYY-MM-DD.html  one self-contained HTML file per day
 ```

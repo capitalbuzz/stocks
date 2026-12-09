@@ -6,17 +6,17 @@
   src: url("../fonts/inter-latin-var.woff2") format("woff2");
   font-weight: 100 900; font-style: normal; font-display: swap;
 }
-/* Space Grotesk: (c) The Space Grotesk Project Authors, SIL Open Font License 1.1. Titles only. Self-hosted, font-display: swap. */
+/* Oxanium: (c) The Oxanium Project Authors, SIL Open Font License 1.1. Titles only. Self-hosted, font-display: swap. */
 @font-face {
-  font-family: "Space Grotesk";
-  src: url("../fonts/space-grotesk-latin-var.woff2") format("woff2");
-  font-weight: 300 700; font-style: normal; font-display: swap;
+  font-family: "Oxanium";
+  src: url("../fonts/oxanium-latin-var.woff2") format("woff2");
+  font-weight: 200 800; font-style: normal; font-display: swap;
 }
 
 html:root {
   color-scheme: light;
   --font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-title: "Space Grotesk", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-title: "Oxanium", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --page: #ffffff; --surface: #ffffff; --alt: #f8f8f7; --hover: #f5f5f4; --pane: #f8f8f7;
   --ink: #0a0a0a; --muted: #5c5c59; --accent: #0a0a0a; --focus: #0a0a0a;
   --line: rgba(10, 10, 10, 0.10); --line-strong: rgba(10, 10, 10, 0.16); --hair: 1px;
@@ -100,6 +100,11 @@ html:root {
 }
 .brand .bolt { width: var(--brand-bolt); height: var(--brand-bolt); flex: 0 0 auto; display: block; shape-rendering: geometricPrecision; }
 .brand-text { white-space: nowrap; }
+.b { position: relative; }
+.b::after {
+  content: ""; position: absolute; left: 0.03em; right: 0.03em; bottom: -0.1em;
+  height: max(1.5px, 0.09em); border-radius: 1px; background: currentColor; pointer-events: none;
+}
 
 /* Top bar */
 .bar {
