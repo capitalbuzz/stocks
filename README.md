@@ -7,7 +7,7 @@ Daily pre-open stock briefs, served by GitHub Pages at https://capitalbuzz.githu
 index.html              shell: navbar + loads the selected brief
 404.html                themed not-found page (uses /stocks/... absolute paths)
 robots.txt  .nojekyll
-assets/css/site.css     shell styles (briefs do not use it)
+assets/css/site.css     shell styles (briefs do not use it). Red theme: accent #d4152a (light) / #ff2a3d (dark); only the top bar edge glows (lightsaber), see the saber-* tokens
 assets/js/theme.js      light/dark theme (localStorage "cb-theme")
 assets/js/site.js       loads briefs/index.json, sorts newest first, injects a brief
 assets/img/favicon-{dark,light}-bolt.svg  tab favicon bolts (Phosphor "lightning", MIT), transparent background.
