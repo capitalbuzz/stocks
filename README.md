@@ -33,3 +33,6 @@ briefs/YYYY-MM-DD.html  one self-contained HTML file per day
 Brand rule: on every non-landing page the header title and bolt link to the landing page, `href="/"` (https://capitalbuzz.github.io/).
 
 Never delete `index.html`, `404.html`, `.nojekyll`, `assets/`, `briefs/index.json`, `robots.txt` or `README.md`.
+
+## Shared nav buttons (standing rule)
+Nav buttons share one style across sites; change both together. The landing sidebar section links and the stocks report/date pills use the `.nav-btn` class; the theme toggle on both sites and the landing menu button use `.nav-icon-btn`. Both classes and the `--nav-*` tokens live in the `SHARED NAV BUTTONS` block of `assets/css/site.css`, which is identical in `capitalbuzz/capitalbuzz.github.io` and `capitalbuzz/stocks`. Rest: transparent with muted text. Hover: `--hover` fill and hairline `--accent-line` border. Focus (keyboard): 2px `--focus` outline. Current (`aria-current="page"`): subtle red tint `--pill-bg`, hairline `--pill-border`, soft `--pill-glow`. Size: 32px on desktop, 44px on phones and touch screens.
