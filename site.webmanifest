@@ -3,8 +3,8 @@
   "short_name": "CapitalBuzz",
   "start_url": "/stocks/",
   "display": "browser",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#f3f4f6",
+  "theme_color": "#f3f4f6",
   "icons": [
     {
       "src": "/stocks/assets/img/icon-192.png",
