@@ -1,2 +1,25 @@
-# troiant.github.io
-CapitalBuzz briefs served as pages
+# CapitalBuzz
+
+Daily pre-open stock briefs, served by GitHub Pages at https://capitalbuzz.github.io/ (static, no build step).
+
+## Layout
+```
+index.html              shell: navbar + loads the selected brief
+404.html                themed not-found page
+robots.txt  .nojekyll
+assets/css/site.css     shell styles (briefs do not use it)
+assets/js/theme.js      light/dark theme (localStorage "cb-theme")
+assets/js/site.js       loads briefs/index.json, sorts newest first, injects a brief
+assets/img/favicon.svg  bolt icon (Phosphor "lightning", MIT)
+briefs/index.json       list of kept briefs
+briefs/YYYY-MM-DD.html  one self-contained HTML file per day
+```
+
+## Daily publish (7 days kept)
+1. Add `briefs/YYYY-MM-DD.html`, a full standalone HTML desk.
+2. Add `{"date":"YYYY-MM-DD","label":"Tue Dec 8","file":"briefs/YYYY-MM-DD.html"}` to `briefs/index.json`. Sort newest first and keep the first 7 entries (1-space indent).
+3. Delete every `briefs/*.html` whose date is no longer in the index.
+4. Work on a branch and open a PR; squash-merge. Never force-push or commit straight to `main`.
+
+`#current` opens the newest brief and `#YYYY-MM-DD` opens that day. The navbar sorts newest first by itself.
+Never delete `index.html`, `404.html`, `.nojekyll`, `assets/`, `briefs/index.json`, `robots.txt` or `README.md`.
