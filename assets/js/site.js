@@ -84,6 +84,7 @@
   function fileOf(item) { return item.file || "briefs/" + item.date + ".html"; }
   function chip(href, label, on) {
     var a = document.createElement("a");
+    a.className = "nav-btn";
     a.href = href;
     a.textContent = label;
     if (on) a.setAttribute("aria-current", "page");
@@ -114,6 +115,65 @@
     draw(list, pick(list));
     window.onhashchange = function () { draw(list, pick(list)); };
   }
+  // Pattern tooltips: on narrow screens the desk tables scroll sideways inside .sheet, which also clips
+  // anything above the rows. While a pattern is hovered/focused inside such a sheet, lift its tooltip into
+  // #page and pin it with position: fixed just above the pattern (below it if there is no room).
+  (function () {
+    var active = null;
+    function clippingSheet(el) {
+      for (var n = el.parentElement; n && n !== page; n = n.parentElement) {
+        var cs = getComputedStyle(n);
+        if (/(auto|scroll|hidden|clip)/.test(cs.overflowX) || /(auto|scroll|hidden|clip)/.test(cs.overflowY)) return n;
+      }
+      return null;
+    }
+    function place() {
+      if (!active) return;
+      var a = active.pat.getBoundingClientRect();
+      var t = active.tip;
+      var w = t.offsetWidth, h = t.offsetHeight;
+      var left = Math.min(Math.max(8, a.left), Math.max(8, window.innerWidth - 8 - w));
+      var top = a.top - h - 8;
+      if (top < 8) top = a.bottom + 8;
+      t.style.left = Math.round(left) + "px";
+      t.style.top = Math.round(top) + "px";
+    }
+    function show(pat) {
+      var tip = pat.querySelector(".pat-tip");
+      if (!tip || (active && active.pat === pat)) return;
+      hide();
+      if (!clippingSheet(pat)) return;
+      active = { pat: pat, tip: tip, next: tip.nextSibling };
+      page.appendChild(tip);
+      tip.classList.add("cb-tip-float");
+      place();
+    }
+    function hide() {
+      if (!active) return;
+      var t = active.tip;
+      t.classList.remove("cb-tip-float");
+      t.style.left = ""; t.style.top = "";
+      if (active.next && active.next.parentNode === active.pat) active.pat.insertBefore(t, active.next);
+      else active.pat.appendChild(t);
+      active = null;
+    }
+    function patOf(e) {
+      var n = e.target;
+      return n && n.closest ? n.closest("#page .pat") : null;
+    }
+    page.addEventListener("pointerover", function (e) { var p = patOf(e); if (p) show(p); });
+    page.addEventListener("pointerout", function (e) {
+      if (!active) return;
+      var to = e.relatedTarget;
+      if (to && active.pat.contains(to)) return;
+      if (patOf(e) === active.pat) hide();
+    });
+    page.addEventListener("focusin", function (e) { var p = patOf(e); if (p) show(p); });
+    page.addEventListener("focusout", function (e) { if (active && patOf(e) === active.pat) hide(); });
+    window.addEventListener("scroll", function () { if (active) place(); }, true);
+    window.addEventListener("resize", function () { hide(); });
+  })();
+
   fetch("briefs/index.json", { cache: "no-store" })
     .then(function (r) { return r.json(); })
     .then(load)
