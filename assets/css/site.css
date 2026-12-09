@@ -1,0 +1,59 @@
+/* CapitalBuzz shell styles. Brief files are self-contained; their own CSS is injected after this file. */
+:root {
+  --page: #ffffff; --ink: #111111; --muted: #6f6f6c; --line: #e6e6e3;
+  --bar: #ffffff; --chip: #f6f6f4; --chip-on: #111111; --chip-on-ink: #ffffff;
+  --surface: #ffffff;
+}
+html[data-theme="dark"] {
+  --page: #111111; --ink: #f2f2f0; --muted: #9a9a96; --line: #2e2e2c;
+  --bar: #111111; --chip: #1c1c1c; --chip-on: #f2f2f0; --chip-on-ink: #111111;
+  --surface: #171717;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--page); color: var(--ink); }
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+.bar {
+  position: sticky; top: 0; z-index: 40;
+  height: 48px; padding: 0 16px;
+  border-bottom: 2px solid var(--ink);
+  display: flex; align-items: center; gap: 14px;
+  background: var(--bar);
+}
+.brand {
+  display: flex; align-items: center; gap: 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem; font-weight: 600; text-decoration: none; color: inherit;
+  flex: 0 0 auto;
+}
+.bolt { width: 0.9em; height: 0.9em; display: block; }
+.dates {
+  display: flex; flex-direction: row; direction: ltr; align-items: center; gap: 6px;
+  overflow-x: auto; min-width: 0; flex: 1;
+  scrollbar-width: none;
+}
+.dates::-webkit-scrollbar { display: none; }
+.dates a {
+  flex: 0 0 auto;
+  padding: 5px 10px; border-radius: 999px;
+  background: var(--chip); color: var(--ink);
+  text-decoration: none; font-size: 0.78rem; font-weight: 600;
+  white-space: nowrap;
+}
+.dates a[aria-current="page"] { background: var(--chip-on); color: var(--chip-on-ink); }
+.theme-btn {
+  width: 34px; height: 34px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); border-radius: 999px; cursor: pointer; display: grid; place-items: center; padding: 0;
+  flex: 0 0 auto;
+}
+.theme-btn:hover { border-color: var(--ink); }
+.theme-btn svg { width: 16px; height: 16px; }
+.icon-sun { display: none; }
+html[data-theme="dark"] .icon-moon { display: none; }
+html[data-theme="dark"] .icon-sun { display: block; }
+#page header, #page .tools, #page .theme-btn { display: none !important; }
+
+/* 404 page */
+.notfound { max-width: 520px; margin: 14vh auto 0; padding: 0 16px; text-align: center; }
+.notfound h1 { font-family: Georgia, "Times New Roman", serif; font-size: 1.6rem; margin: 0 0 8px; }
+.notfound p { color: var(--muted); margin: 0 0 18px; }
+.notfound a { color: var(--ink); font-weight: 600; }
