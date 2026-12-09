@@ -1,5 +1,275 @@
 [
  {
+  "date": "2026-12-08",
+  "label": "Tue Dec 8",
+  "file": "capitalbuzz-2026-12-08.html"
+ },
+ {
+  "date": "2026-12-07",
+  "label": "Mon Dec 7",
+  "file": "capitalbuzz-2026-12-07.html"
+ },
+ {
+  "date": "2026-12-04",
+  "label": "Fri Dec 4",
+  "file": "capitalbuzz-2026-12-04.html"
+ },
+ {
+  "date": "2026-12-03",
+  "label": "Thu Dec 3",
+  "file": "capitalbuzz-2026-12-03.html"
+ },
+ {
+  "date": "2026-12-02",
+  "label": "Wed Dec 2",
+  "file": "capitalbuzz-2026-12-02.html"
+ },
+ {
+  "date": "2026-12-01",
+  "label": "Tue Dec 1",
+  "file": "capitalbuzz-2026-12-01.html"
+ },
+ {
+  "date": "2026-11-30",
+  "label": "Mon Nov 30",
+  "file": "capitalbuzz-2026-11-30.html"
+ },
+ {
+  "date": "2026-11-27",
+  "label": "Fri Nov 27",
+  "file": "capitalbuzz-2026-11-27.html"
+ },
+ {
+  "date": "2026-11-25",
+  "label": "Wed Nov 25",
+  "file": "capitalbuzz-2026-11-25.html"
+ },
+ {
+  "date": "2026-11-24",
+  "label": "Tue Nov 24",
+  "file": "capitalbuzz-2026-11-24.html"
+ },
+ {
+  "date": "2026-11-23",
+  "label": "Mon Nov 23",
+  "file": "capitalbuzz-2026-11-23.html"
+ },
+ {
+  "date": "2026-11-20",
+  "label": "Fri Nov 20",
+  "file": "capitalbuzz-2026-11-20.html"
+ },
+ {
+  "date": "2026-11-19",
+  "label": "Thu Nov 19",
+  "file": "capitalbuzz-2026-11-19.html"
+ },
+ {
+  "date": "2026-11-18",
+  "label": "Wed Nov 18",
+  "file": "capitalbuzz-2026-11-18.html"
+ },
+ {
+  "date": "2026-11-17",
+  "label": "Tue Nov 17",
+  "file": "capitalbuzz-2026-11-17.html"
+ },
+ {
+  "date": "2026-11-16",
+  "label": "Mon Nov 16",
+  "file": "capitalbuzz-2026-11-16.html"
+ },
+ {
+  "date": "2026-11-13",
+  "label": "Fri Nov 13",
+  "file": "capitalbuzz-2026-11-13.html"
+ },
+ {
+  "date": "2026-11-12",
+  "label": "Thu Nov 12",
+  "file": "capitalbuzz-2026-11-12.html"
+ },
+ {
+  "date": "2026-11-11",
+  "label": "Wed Nov 11",
+  "file": "capitalbuzz-2026-11-11.html"
+ },
+ {
+  "date": "2026-11-10",
+  "label": "Tue Nov 10",
+  "file": "capitalbuzz-2026-11-10.html"
+ },
+ {
+  "date": "2026-11-09",
+  "label": "Mon Nov 9",
+  "file": "capitalbuzz-2026-11-09.html"
+ },
+ {
+  "date": "2026-11-06",
+  "label": "Fri Nov 6",
+  "file": "capitalbuzz-2026-11-06.html"
+ },
+ {
+  "date": "2026-11-05",
+  "label": "Thu Nov 5",
+  "file": "capitalbuzz-2026-11-05.html"
+ },
+ {
+  "date": "2026-11-04",
+  "label": "Wed Nov 4",
+  "file": "capitalbuzz-2026-11-04.html"
+ },
+ {
+  "date": "2026-11-03",
+  "label": "Tue Nov 3",
+  "file": "capitalbuzz-2026-11-03.html"
+ },
+ {
+  "date": "2026-11-02",
+  "label": "Mon Nov 2",
+  "file": "capitalbuzz-2026-11-02.html"
+ },
+ {
+  "date": "2026-10-30",
+  "label": "Fri Oct 30",
+  "file": "capitalbuzz-2026-10-30.html"
+ },
+ {
+  "date": "2026-10-29",
+  "label": "Thu Oct 29",
+  "file": "capitalbuzz-2026-10-29.html"
+ },
+ {
+  "date": "2026-10-28",
+  "label": "Wed Oct 28",
+  "file": "capitalbuzz-2026-10-28.html"
+ },
+ {
+  "date": "2026-10-27",
+  "label": "Tue Oct 27",
+  "file": "capitalbuzz-2026-10-27.html"
+ },
+ {
+  "date": "2026-10-26",
+  "label": "Mon Oct 26",
+  "file": "capitalbuzz-2026-10-26.html"
+ },
+ {
+  "date": "2026-10-23",
+  "label": "Fri Oct 23",
+  "file": "capitalbuzz-2026-10-23.html"
+ },
+ {
+  "date": "2026-10-22",
+  "label": "Thu Oct 22",
+  "file": "capitalbuzz-2026-10-22.html"
+ },
+ {
+  "date": "2026-10-21",
+  "label": "Wed Oct 21",
+  "file": "capitalbuzz-2026-10-21.html"
+ },
+ {
+  "date": "2026-10-20",
+  "label": "Tue Oct 20",
+  "file": "capitalbuzz-2026-10-20.html"
+ },
+ {
+  "date": "2026-10-19",
+  "label": "Mon Oct 19",
+  "file": "capitalbuzz-2026-10-19.html"
+ },
+ {
+  "date": "2026-10-16",
+  "label": "Fri Oct 16",
+  "file": "capitalbuzz-2026-10-16.html"
+ },
+ {
+  "date": "2026-10-15",
+  "label": "Thu Oct 15",
+  "file": "capitalbuzz-2026-10-15.html"
+ },
+ {
+  "date": "2026-10-14",
+  "label": "Wed Oct 14",
+  "file": "capitalbuzz-2026-10-14.html"
+ },
+ {
+  "date": "2026-10-13",
+  "label": "Tue Oct 13",
+  "file": "capitalbuzz-2026-10-13.html"
+ },
+ {
+  "date": "2026-10-12",
+  "label": "Mon Oct 12",
+  "file": "capitalbuzz-2026-10-12.html"
+ },
+ {
+  "date": "2026-10-09",
+  "label": "Fri Oct 9",
+  "file": "capitalbuzz-2026-10-09.html"
+ },
+ {
+  "date": "2026-10-08",
+  "label": "Thu Oct 8",
+  "file": "capitalbuzz-2026-10-08.html"
+ },
+ {
+  "date": "2026-10-07",
+  "label": "Wed Oct 7",
+  "file": "capitalbuzz-2026-10-07.html"
+ },
+ {
+  "date": "2026-10-06",
+  "label": "Tue Oct 6",
+  "file": "capitalbuzz-2026-10-06.html"
+ },
+ {
+  "date": "2026-10-05",
+  "label": "Mon Oct 5",
+  "file": "capitalbuzz-2026-10-05.html"
+ },
+ {
+  "date": "2026-10-02",
+  "label": "Fri Oct 2",
+  "file": "capitalbuzz-2026-10-02.html"
+ },
+ {
+  "date": "2026-10-01",
+  "label": "Thu Oct 1",
+  "file": "capitalbuzz-2026-10-01.html"
+ },
+ {
+  "date": "2026-09-30",
+  "label": "Wed Sep 30",
+  "file": "capitalbuzz-2026-09-30.html"
+ },
+ {
+  "date": "2026-09-29",
+  "label": "Tue Sep 29",
+  "file": "capitalbuzz-2026-09-29.html"
+ },
+ {
+  "date": "2026-09-28",
+  "label": "Mon Sep 28",
+  "file": "capitalbuzz-2026-09-28.html"
+ },
+ {
+  "date": "2026-09-25",
+  "label": "Fri Sep 25",
+  "file": "capitalbuzz-2026-09-25.html"
+ },
+ {
+  "date": "2026-09-24",
+  "label": "Thu Sep 24",
+  "file": "capitalbuzz-2026-09-24.html"
+ },
+ {
+  "date": "2026-09-23",
+  "label": "Wed Sep 23",
+  "file": "capitalbuzz-2026-09-23.html"
+ },
+ {
   "date": "2026-09-22",
   "label": "Tue Sep 22",
   "file": "capitalbuzz-2026-09-22.html"
