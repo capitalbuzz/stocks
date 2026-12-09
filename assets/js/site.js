@@ -97,6 +97,8 @@
     list.slice(1).forEach(function (item) {
       nav.appendChild(chip("#" + item.date, item.label, item.date === current.date));
     });
+    var active = nav.querySelector('[aria-current="page"]');
+    if (active && !onCurrent && active.scrollIntoView) active.scrollIntoView({ block: "nearest", inline: "nearest" });
     show(fileOf(current));
     document.title = onCurrent ? "CapitalBuzz" : "CapitalBuzz — " + current.label;
   }
