@@ -1,11 +1,11 @@
-# CapitalBuzz
+# CapitalBuzz Stocks
 
-Daily pre-open stock briefs, served by GitHub Pages at https://capitalbuzz.github.io/ (static, no build step).
+Daily pre-open stock briefs, served by GitHub Pages at https://capitalbuzz.github.io/stocks/ (static, no build step). Repo: `capitalbuzz/stocks`; the landing page at the site root lives in `capitalbuzz/capitalbuzz.github.io`.
 
 ## Layout
 ```
 index.html              shell: navbar + loads the selected brief
-404.html                themed not-found page
+404.html                themed not-found page (uses /stocks/... absolute paths)
 robots.txt  .nojekyll
 assets/css/site.css     shell styles (briefs do not use it)
 assets/js/theme.js      light/dark theme (localStorage "cb-theme")
