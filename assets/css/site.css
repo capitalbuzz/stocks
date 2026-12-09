@@ -103,7 +103,7 @@ html:root {
 .b { position: relative; }
 .b::after {
   content: ""; position: absolute; left: 0.03em; right: 0.03em; bottom: -0.1em;
-  height: max(1.5px, 0.09em); border-radius: 1px; background: currentColor; pointer-events: none;
+  height: max(1px, 0.063em); border-radius: 1px; background: currentColor; pointer-events: none;
 }
 
 /* Top bar */
