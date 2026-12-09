@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 <title>CapitalBuzz</title>
 <style>
   :root {
@@ -202,7 +202,7 @@
     draw(list, pick(list));
     window.onhashchange = function () { draw(list, pick(list)); };
   }
-  fetch("briefs.json", { cache: "no-store" })
+  fetch("briefs/index.json", { cache: "no-store" })
     .then(function (r) { return r.json(); })
     .then(load)
     .catch(function () {
