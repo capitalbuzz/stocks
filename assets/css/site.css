@@ -78,20 +78,37 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 html[data-theme="dark"] .icon-moon { display: none; }
 html[data-theme="dark"] .icon-sun { display: block; }
 
+/* Shared navbar chrome: identical top bar + brand on the landing page and /stocks. Keep both copies in sync. */
+html:root {
+  --bar-h: 56px;
+  --bar-gap: 12px;
+  --brand-bolt: 20px;
+  --brand-gap: 8px;
+  --brand-size: 1rem;
+  --brand-weight: 600;
+  --brand-tracking: -0.01em;
+}
+.bar, .topbar {
+  height: calc(var(--bar-h) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) var(--safe-r) 0 var(--safe-l);
+  gap: var(--bar-gap);
+}
+.brand {
+  display: flex; align-items: center; gap: var(--brand-gap); flex: 0 0 auto; min-height: 44px;
+  font-family: var(--font-title); font-size: var(--brand-size); font-weight: var(--brand-weight);
+  letter-spacing: var(--brand-tracking); line-height: 1; text-decoration: none; color: var(--ink);
+}
+.brand .bolt { width: var(--brand-bolt); height: var(--brand-bolt); flex: 0 0 auto; display: block; shape-rendering: geometricPrecision; }
+.brand-text { white-space: nowrap; }
+
 /* Top bar */
 .bar {
   position: sticky; top: 0; z-index: 40;
-  height: calc(52px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) var(--safe-r) 0 var(--safe-l);
-  display: flex; align-items: center; gap: 12px;
+  display: flex; align-items: center;
   background: var(--page); background: var(--bar);
   -webkit-backdrop-filter: saturate(1.5) blur(14px); backdrop-filter: saturate(1.5) blur(14px);
   border-bottom: var(--hair) solid var(--line-strong);
 }
-.brand {
-  display: flex; align-items: center; gap: 8px; flex: 0 0 auto; min-height: 44px;
-  font-family: var(--font-title); font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; color: inherit;
-}
-.bar .bolt { width: 20px; height: 20px; shape-rendering: geometricPrecision; }
 .dates {
   display: flex; flex-direction: row; direction: ltr; align-items: center; gap: 4px;
   overflow-x: auto; min-width: 0; flex: 1; padding: 4px 2px; margin: 0 -2px;
@@ -177,7 +194,7 @@ html[data-theme="dark"] .icon-sun { display: block; }
   #page #sec-today .sheet-head > :first-child, #page #sec-indices .sheet-head > :first-child, #page #sec-magx .sheet-head > :first-child { background: var(--alt); }
 }
 @media (max-width: 767px) {
-  .bar { height: calc(56px + env(safe-area-inset-top)); gap: 8px; }
+  .bar { --bar-gap: 8px; }
   .dates a { min-height: 44px; padding: 0 14px; font-size: 0.85rem; }
   .dates { padding: 0 2px; }
   .bar .theme-btn { width: 44px; height: 44px; }
@@ -192,9 +209,6 @@ html[data-theme="dark"] .icon-sun { display: block; }
   #page dl { font-size: 0.88rem; }
   #page #sec-week .sheet-head, #page #sec-week .row, #page #sec-sector .sheet-head, #page #sec-sector .row { grid-template-columns: 1fr; gap: 2px; }
   input, select, textarea { font-size: 16px; }
-}
-@media (max-width: 480px) {
-  .brand-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
