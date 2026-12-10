@@ -25,7 +25,6 @@ html:root {
   --red-500-rgb: 255 43 60; --red-600-rgb: 208 0 37;
   --accent: var(--red-600); --focus: var(--red-600); --accent-rgb: var(--red-600-rgb); --accent-ink: #ffffff; --accent-hover: var(--red-700);
   --accent-line: rgb(var(--accent-rgb) / 0.40);
-  --pill-bg: rgb(var(--accent-rgb) / 0.06); --pill-border: rgb(var(--accent-rgb) / 0.38); --pill-glow: 0 0 0 3px rgb(var(--accent-rgb) / 0.05), 0 0 12px 1px rgb(var(--accent-rgb) / 0.10);
   --saber-core: rgb(var(--accent-rgb) / 0.50); --bolt-glow: rgb(var(--accent-rgb) / 0.12); --saber-reach: 26px; --saber-core-w: 1px;
   --saber-glow-h: linear-gradient(to bottom, rgb(var(--accent-rgb) / 0.221) 0%, rgb(var(--accent-rgb) / 0.177) 6%, rgb(var(--accent-rgb) / 0.124) 15%, rgb(var(--accent-rgb) / 0.077) 28%, rgb(var(--accent-rgb) / 0.042) 45%, rgb(var(--accent-rgb) / 0.018) 65%, rgb(var(--accent-rgb) / 0.006) 82%, rgb(var(--accent-rgb) / 0.0) 100%);
   --saber-glow-v: linear-gradient(to right, rgb(var(--accent-rgb) / 0.221) 0%, rgb(var(--accent-rgb) / 0.177) 6%, rgb(var(--accent-rgb) / 0.124) 15%, rgb(var(--accent-rgb) / 0.077) 28%, rgb(var(--accent-rgb) / 0.042) 45%, rgb(var(--accent-rgb) / 0.018) 65%, rgb(var(--accent-rgb) / 0.006) 82%, rgb(var(--accent-rgb) / 0.0) 100%);
@@ -45,7 +44,6 @@ html[data-theme="dark"]:root {
   --ink: #f5f5f4; --muted: #a1a1a6;
   --accent: var(--red-500); --focus: var(--red-500); --accent-rgb: var(--red-500-rgb); --accent-ink: #0a0a0b; --accent-hover: var(--red-400);
   --accent-line: rgb(var(--accent-rgb) / 0.50);
-  --pill-bg: rgb(var(--accent-rgb) / 0.10); --pill-border: rgb(var(--accent-rgb) / 0.45); --pill-glow: 0 0 0 3px rgb(var(--accent-rgb) / 0.06), 0 0 14px 2px rgb(var(--accent-rgb) / 0.16);
   --saber-core: rgb(from var(--red-200) r g b / 0.62); --bolt-glow: rgb(var(--accent-rgb) / 0.30);
   --saber-glow-h: linear-gradient(to bottom, rgb(var(--accent-rgb) / 0.425) 0%, rgb(var(--accent-rgb) / 0.34) 6%, rgb(var(--accent-rgb) / 0.238) 15%, rgb(var(--accent-rgb) / 0.149) 28%, rgb(var(--accent-rgb) / 0.081) 45%, rgb(var(--accent-rgb) / 0.034) 65%, rgb(var(--accent-rgb) / 0.011) 82%, rgb(var(--accent-rgb) / 0.0) 100%);
   --saber-glow-v: linear-gradient(to right, rgb(var(--accent-rgb) / 0.425) 0%, rgb(var(--accent-rgb) / 0.34) 6%, rgb(var(--accent-rgb) / 0.238) 15%, rgb(var(--accent-rgb) / 0.149) 28%, rgb(var(--accent-rgb) / 0.081) 45%, rgb(var(--accent-rgb) / 0.034) 65%, rgb(var(--accent-rgb) / 0.011) 82%, rgb(var(--accent-rgb) / 0.0) 100%);
@@ -249,27 +247,40 @@ html:root {
 }
 
 /* SHARED NAV BUTTONS. Keep this block byte-identical in the landing repo and capitalbuzz/stocks. Change both together.
-   Pill buttons (.nav-btn): the stocks report/date pills and the landing sidebar section links.
+   Text links (.nav-btn): the stocks report/date links in the top bar and the landing section links (centered in the top bar on desktop, in the drawer on phones).
    Icon buttons (.nav-icon-btn): the theme toggle on both sites and the landing menu button.
-   Rest: transparent, muted text. Hover: --hover fill, hairline --accent-line border, ink text.
-   Current (aria-current="page"): subtle red tint --pill-bg, hairline --pill-border, soft --pill-glow.
+   Rest: muted text, no underline. Hover: ink text, a softer shorter red underline (--nav-line-hover).
+   Current (aria-current="page"): ink text, full red underline in the accent (--nav-line) with a tiny red radiant (--nav-line-glow).
+   The underline sits just under the text (--nav-line-offset below the link centre), so it stays next to the text in a 44px touch target.
    Size: 32px tall on desktop with a mouse; 44px on phones (<=767px) and on touch screens (pointer: coarse). */
 html:root {
-  --nav-h: 32px; --nav-pad-x: 12px; --nav-size: 0.8rem; --nav-weight: 550; --nav-radius: var(--radius); --nav-icon: 36px;
+  --nav-h: 32px; --nav-pad-x: 8px; --nav-size: 0.8rem; --nav-weight: 550; --nav-icon: 36px;
   --nav-ease: 0.18s ease;
+  --nav-line-w: 1.5px; --nav-line-offset: 0.95em;
+  --nav-line: rgb(var(--accent-rgb) / 0.9); --nav-line-hover: rgb(var(--accent-rgb) / 0.5);
+  --nav-line-glow: 0 1px 3px rgb(var(--accent-rgb) / 0.32), 0 0 7px rgb(var(--accent-rgb) / 0.14);
 }
 @media (max-width: 767px), (pointer: coarse) {
-  html:root { --nav-h: 44px; --nav-pad-x: 14px; --nav-size: 0.85rem; --nav-icon: 44px; }
+  html:root { --nav-h: 44px; --nav-pad-x: 10px; --nav-size: 0.85rem; --nav-icon: 44px; }
 }
 .nav-btn {
-  box-sizing: border-box; min-height: var(--nav-h); padding-left: var(--nav-pad-x); padding-right: var(--nav-pad-x);
-  border-radius: var(--nav-radius); border: var(--hair) solid transparent; background: transparent; color: var(--muted);
+  position: relative; box-sizing: border-box; min-height: var(--nav-h); padding-left: var(--nav-pad-x); padding-right: var(--nav-pad-x);
+  border: 0; background: transparent; color: var(--muted);
   font-family: var(--font); font-size: var(--nav-size); font-weight: var(--nav-weight); text-decoration: none;
-  transition: color var(--nav-ease), background-color var(--nav-ease), border-color var(--nav-ease), box-shadow var(--nav-ease);
+  transition: color var(--nav-ease);
 }
-.nav-btn:hover { color: var(--ink); background: var(--hover); border-color: var(--accent-line); }
-.nav-btn[aria-current="page"], .nav-btn[aria-current="page"]:hover {
-  background: var(--pill-bg); color: var(--ink); border-color: var(--pill-border); box-shadow: var(--pill-glow);
+.nav-btn::after {
+  content: ""; position: absolute; left: var(--nav-pad-x); right: var(--nav-pad-x);
+  top: calc(50% + var(--nav-line-offset)); height: var(--nav-line-w); border-radius: var(--nav-line-w);
+  background: var(--nav-line); opacity: 0; transform: scaleX(0.35); transform-origin: center;
+  transition: opacity var(--nav-ease), transform var(--nav-ease), box-shadow var(--nav-ease);
+  pointer-events: none;
+}
+.nav-btn:hover { color: var(--ink); }
+.nav-btn:hover::after { background: var(--nav-line-hover); opacity: 1; transform: scaleX(0.6); }
+.nav-btn[aria-current="page"] { color: var(--ink); }
+.nav-btn[aria-current="page"]::after, .nav-btn[aria-current="page"]:hover::after {
+  background: var(--nav-line); box-shadow: var(--nav-line-glow); opacity: 1; transform: scaleX(1);
 }
 button.nav-icon-btn {
   box-sizing: border-box; width: var(--nav-icon); height: var(--nav-icon); border-radius: 999px;
