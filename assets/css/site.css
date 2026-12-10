@@ -17,7 +17,7 @@ html:root {
   color-scheme: light;
   --font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-title: "Oxanium", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --page: #f3f4f6; --surface: #fafbfc; --alt: #ebedf0; --hover: #e5e7eb; --pane: #ebedf0;
+  --page: #eceef1; --surface: #f4f5f7; --alt: #e3e5e9; --hover: #dcdfe3; --pane: #e3e5e9;
   --ink: #141416; --muted: #55585f;
   /* One red: oklch hue 24.1 for every step. Steps are max-chroma at each lightness. All reds below derive from these. */
   --red-50: #fff2f0; --red-100: #ffe4e1; --red-200: #ffc8c3; --red-300: #ffa09a; --red-400: #ff716d;
@@ -25,15 +25,19 @@ html:root {
   --red-500-rgb: 255 43 60; --red-600-rgb: 208 0 37;
   --accent: var(--red-600); --focus: var(--red-600); --accent-rgb: var(--red-600-rgb); --accent-ink: #ffffff; --accent-hover: var(--red-700);
   --accent-line: rgb(var(--accent-rgb) / 0.40);
-  --saber-core: rgb(var(--accent-rgb) / 0.50); --bolt-glow: rgb(var(--accent-rgb) / 0.12); --saber-reach: 26px; --saber-core-w: 1px;
-  --saber-glow-h: linear-gradient(to bottom, rgb(var(--accent-rgb) / 0.221) 0%, rgb(var(--accent-rgb) / 0.177) 6%, rgb(var(--accent-rgb) / 0.124) 15%, rgb(var(--accent-rgb) / 0.077) 28%, rgb(var(--accent-rgb) / 0.042) 45%, rgb(var(--accent-rgb) / 0.018) 65%, rgb(var(--accent-rgb) / 0.006) 82%, rgb(var(--accent-rgb) / 0.0) 100%);
-  --saber-glow-v: linear-gradient(to right, rgb(var(--accent-rgb) / 0.221) 0%, rgb(var(--accent-rgb) / 0.177) 6%, rgb(var(--accent-rgb) / 0.124) 15%, rgb(var(--accent-rgb) / 0.077) 28%, rgb(var(--accent-rgb) / 0.042) 45%, rgb(var(--accent-rgb) / 0.018) 65%, rgb(var(--accent-rgb) / 0.006) 82%, rgb(var(--accent-rgb) / 0.0) 100%);
+  --saber-core: rgb(var(--accent-rgb) / 0.50); --bolt-glow: rgb(var(--accent-rgb) / 0.12); --saber-reach: 20px; --saber-core-w: 1px;
+  --saber-glow-h:
+    linear-gradient(to bottom, rgb(var(--accent-rgb) / 0.22) 0%, rgb(var(--accent-rgb) / 0.10) 18%, rgb(var(--accent-rgb) / 0.0) 34%),
+    linear-gradient(to bottom, rgb(var(--accent-rgb) / 0.07) 0%, rgb(var(--accent-rgb) / 0.0) 100%);
+  --saber-glow-v:
+    linear-gradient(to right, rgb(var(--accent-rgb) / 0.22) 0%, rgb(var(--accent-rgb) / 0.10) 18%, rgb(var(--accent-rgb) / 0.0) 34%),
+    linear-gradient(to right, rgb(var(--accent-rgb) / 0.07) 0%, rgb(var(--accent-rgb) / 0.0) 100%);
   --line: rgba(10, 10, 10, 0.10); --line-strong: rgba(10, 10, 10, 0.16); --hair: 1px;
   --up: #137333; --down: #ac2f32; --range: #55585f;
   --pill-bull: rgba(19, 115, 51, 0.10); --pill-bear: rgb(172 47 50 / 0.09); --pill-rng: rgba(10, 10, 10, 0.06);
-  --bg: #f3f4f6; --tip: #fafbfc; --shadow: 0 8px 24px rgba(10, 10, 10, 0.10);
+  --bg: #eceef1; --tip: #f4f5f7; --shadow: 0 8px 24px rgba(10, 10, 10, 0.10);
   --card-shadow: 0 1px 2px rgba(10, 10, 10, 0.04);
-  --bar: rgba(243, 244, 246, 0.84);
+  --bar: rgba(236, 238, 241, 0.84);
   --hero-glow: radial-gradient(48% 40% at 50% 46%, rgba(10, 10, 10, 0.05), transparent 72%);
   --radius: 8px; --radius-lg: 12px;
   --safe-l: max(16px, env(safe-area-inset-left)); --safe-r: max(16px, env(safe-area-inset-right));
@@ -45,8 +49,12 @@ html[data-theme="dark"]:root {
   --accent: var(--red-500); --focus: var(--red-500); --accent-rgb: var(--red-500-rgb); --accent-ink: #0a0a0b; --accent-hover: var(--red-400);
   --accent-line: rgb(var(--accent-rgb) / 0.50);
   --saber-core: rgb(from var(--red-200) r g b / 0.62); --bolt-glow: rgb(var(--accent-rgb) / 0.30);
-  --saber-glow-h: linear-gradient(to bottom, rgb(var(--accent-rgb) / 0.425) 0%, rgb(var(--accent-rgb) / 0.34) 6%, rgb(var(--accent-rgb) / 0.238) 15%, rgb(var(--accent-rgb) / 0.149) 28%, rgb(var(--accent-rgb) / 0.081) 45%, rgb(var(--accent-rgb) / 0.034) 65%, rgb(var(--accent-rgb) / 0.011) 82%, rgb(var(--accent-rgb) / 0.0) 100%);
-  --saber-glow-v: linear-gradient(to right, rgb(var(--accent-rgb) / 0.425) 0%, rgb(var(--accent-rgb) / 0.34) 6%, rgb(var(--accent-rgb) / 0.238) 15%, rgb(var(--accent-rgb) / 0.149) 28%, rgb(var(--accent-rgb) / 0.081) 45%, rgb(var(--accent-rgb) / 0.034) 65%, rgb(var(--accent-rgb) / 0.011) 82%, rgb(var(--accent-rgb) / 0.0) 100%);
+  --saber-glow-h:
+    linear-gradient(to bottom, rgb(var(--accent-rgb) / 0.42) 0%, rgb(var(--accent-rgb) / 0.18) 18%, rgb(var(--accent-rgb) / 0.0) 34%),
+    linear-gradient(to bottom, rgb(var(--accent-rgb) / 0.12) 0%, rgb(var(--accent-rgb) / 0.0) 100%);
+  --saber-glow-v:
+    linear-gradient(to right, rgb(var(--accent-rgb) / 0.42) 0%, rgb(var(--accent-rgb) / 0.18) 18%, rgb(var(--accent-rgb) / 0.0) 34%),
+    linear-gradient(to right, rgb(var(--accent-rgb) / 0.12) 0%, rgb(var(--accent-rgb) / 0.0) 100%);
   --line: rgba(255, 255, 255, 0.09); --line-strong: rgba(255, 255, 255, 0.15);
   --up: #4cc774; --down: #f48781; --range: #a1a1a6;
   --pill-bull: rgba(76, 199, 116, 0.14); --pill-bear: rgb(244 135 129 / 0.14); --pill-rng: rgba(255, 255, 255, 0.07);
@@ -217,8 +225,8 @@ html:root {
   #page #sec-week .sheet-head, #page #sec-week .row, #page #sec-sector .sheet-head, #page #sec-sector .row { grid-template-columns: 1fr; gap: 2px; }
   input, select, textarea { font-size: 16px; }
 }
-/* Red theme: lightsaber structural dividers. Only the top bar edge and the sidebar edge glow: a hairline core plus a smooth gradient halo
-   (--saber-reach, 26px). Table rows and card hairlines stay neutral. */
+/* Red theme: lightsaber structural dividers. Only the top bar edge and the sidebar edge glow: a hairline core plus a short directional emission
+   (--saber-reach, 20px). Table rows and card hairlines stay neutral. */
 .topbar, .bar { isolation: isolate; border-bottom-color: transparent; }
 .topbar::after, .bar::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: calc(var(--saber-core-w) * -1); height: var(--saber-core-w); z-index: -1; pointer-events: none;
