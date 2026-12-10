@@ -2,7 +2,7 @@
    Also swaps the tab favicon by theme: light theme = deep red bolt (red-600), dark theme = bright red bolt (red-500). */
 (function () {
   var KEY = "cb-theme";
-  var COLORS = { light: "#f3f4f6", dark: "#0a0a0b" };
+  var COLORS = { light: "#eceef1", dark: "#0a0a0b" };
   var ICON_V = "5";
   function get() {
     try { return localStorage.getItem(KEY) || "light"; } catch (e) { return "light"; }
