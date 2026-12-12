@@ -303,3 +303,75 @@ button.nav-icon-btn:hover { background: var(--hover); border-color: var(--accent
   .topbar::before, .topbar::after, .bar::before, .bar::after, body:has(> .sidebar)::before, body:has(> .sidebar)::after { animation: none !important; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Round 18: collapse icons and readability. Shell overrides, so every brief (old and new) picks them up. */
+
+/* Section chevron: stroke icon, points right when closed and turns down when open. */
+#page section summary > svg.sec-ico.cb-chevron {
+  width: 16px; height: 16px; flex: 0 0 auto; color: var(--muted);
+  transform: rotate(-90deg); transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.15s ease;
+}
+#page section details[open] > summary > svg.sec-ico.cb-chevron { transform: rotate(0deg); color: var(--ink); }
+#page section summary:hover > svg.sec-ico.cb-chevron { color: var(--accent); }
+#page section summary { gap: 8px; }
+#page section summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+
+/* Collapse all / Expand all: fold or unfold icon plus a short label, aligned with the section chevrons. */
+#page .all-toggle {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 32px; margin: 12px 0 0; padding: 4px 10px 4px 2px;
+  border: 0; border-radius: 8px; background: transparent;
+  color: var(--muted); font: inherit; font-size: 0.8rem; font-weight: 550; line-height: 1;
+  cursor: pointer; transition: color 0.15s ease, background-color 0.15s ease;
+}
+#page .all-toggle:hover { color: var(--ink); background: var(--hover); }
+#page .all-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+#page .cb-all-icons { display: inline-grid; place-items: center; width: 16px; height: 16px; flex: 0 0 auto; }
+#page .cb-all-ico { grid-area: 1 / 1; width: 16px; height: 16px; transition: opacity 0.15s ease; }
+#page .all-toggle .cb-unfold { opacity: 0; }
+#page .all-toggle[data-all="closed"] .cb-unfold { opacity: 1; }
+#page .all-toggle[data-all="closed"] .cb-fold { opacity: 0; }
+#page .cb-all-label { white-space: nowrap; }
+#page .all-toggle + section { margin-top: 4px; }
+
+/* Readability: clearer hierarchy, calmer rhythm, easier table scanning. */
+#page .wrap { padding-top: 22px; }
+#page .thesis {
+  font-size: 0.95rem; line-height: 1.55; padding: 12px 16px; margin: 0 0 2px;
+}
+#page section { margin-top: 18px; }
+#page h2 { font-size: 1rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1.3; }
+#page section summary { padding: 11px 2px 10px; }
+#page section details:not([open]) > summary { border-bottom-color: transparent; }
+#page .sec-body { padding-top: 12px; }
+#page .sub { font-size: 0.8rem; line-height: 1.5; margin: 0 0 10px; }
+#page .sec-body > .sub:first-child { margin-top: -2px; }
+#page .sheet-head, #page .row { padding-top: 10px; padding-bottom: 10px; column-gap: 12px; }
+#page .row { line-height: 1.45; align-items: center; }
+#page .sheet-head {
+  padding-top: 9px; padding-bottom: 9px;
+  font-size: 0.68rem; letter-spacing: 0.07em; text-transform: uppercase;
+}
+#page .c-name { font-weight: 650; }
+#page .why, #page .c-catalyst { line-height: 1.45; }
+#page .dir { font-size: 0.66rem; padding: 3px 8px; }
+#page .sheet + .sub, #page .sheet ~ p.sub { margin-top: 8px; }
+#page dl { font-size: 0.86rem; line-height: 1.55; }
+#page dt { margin-top: 12px; }
+#page dd { margin-top: 2px; line-height: 1.55; }
+#page #sec-legend dl dt:first-child { margin-top: 2px; }
+
+@media (max-width: 767px) {
+  #page .wrap { padding-top: 16px; }
+  #page .thesis { font-size: 0.92rem; padding: 11px 13px; }
+  #page section { margin-top: 14px; }
+  #page .all-toggle { min-height: 44px; margin-top: 6px; font-size: 0.85rem; }
+  #page .sheet-head, #page .row { padding-top: 10px; padding-bottom: 10px; column-gap: 10px; }
+  #page .sub { font-size: 0.82rem; }
+}
+@media (pointer: coarse) {
+  #page .all-toggle { min-height: 44px; min-width: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #page section summary > svg.sec-ico.cb-chevron, #page .cb-all-ico, #page .all-toggle { transition: none; }
+}
