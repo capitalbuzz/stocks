@@ -3,6 +3,50 @@
   var nav = document.getElementById("dates");
   var page = document.getElementById("page");
   var briefCss = document.getElementById("brief-css");
+  // Collapse icons: the shell swaps the brief's filled triangles for crisp stroke icons, so every brief
+  // (old and new) gets them. Sections: one chevron that turns from right (closed) to down (open).
+  // Collapse all: a fold icon (chevrons pointing inward) while sections are open, an unfold icon
+  // (chevrons pointing outward) once everything is folded, plus a small text label.
+  var SVG_OPEN = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+  var CHEVRON = SVG_OPEN + ' class="sec-ico cb-chevron"><path d="m6 9 6 6 6-6"/></svg>';
+  var FOLD = SVG_OPEN + ' class="cb-all-ico"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg>';
+  var UNFOLD = SVG_OPEN + ' class="cb-all-ico"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>';
+  function upgradeIcons() {
+    Array.prototype.forEach.call(page.querySelectorAll("section summary > svg.sec-ico"), function (svg) {
+      if (svg.classList.contains("cb-chevron")) return;
+      var tpl = document.createElement("template");
+      tpl.innerHTML = CHEVRON;
+      svg.replaceWith(tpl.content.firstChild);
+    });
+    var btn = document.getElementById("collapse-all");
+    if (btn && !btn.querySelector(".cb-all-ico")) {
+      btn.innerHTML = '<span class="cb-all-icons" aria-hidden="true">' + FOLD.replace('class="cb-all-ico"', 'class="cb-all-ico cb-fold"') +
+        UNFOLD.replace('class="cb-all-ico"', 'class="cb-all-ico cb-unfold"') + '</span><span class="cb-all-label">Collapse all</span>';
+    }
+  }
+  // Drop stray "$1" text (a template slip in the Dec 11 brief) so it never shows inside a table.
+  // If a sheet header was left unclosed, the browser nests the rows inside .sheet-head and they lay out
+  // sideways in its grid (the Dec 11 Mag X overlap). Move any nested rows back out after the header.
+  function repairSheetHeads() {
+    Array.prototype.forEach.call(page.querySelectorAll(".sheet .sheet-head"), function (head) {
+      var nested = Array.prototype.slice.call(head.children).filter(function (c) { return c.classList.contains("row"); });
+      var after = head;
+      nested.forEach(function (row) { after.parentNode.insertBefore(row, after.nextSibling); after = row; });
+    });
+  }
+  function dropStrayText() {
+    Array.prototype.forEach.call(page.querySelectorAll(".sheet"), function (sheet) {
+      Array.prototype.slice.call(sheet.childNodes).forEach(function (n) {
+        if (n.nodeType === 3 && /^\s*\$\d+\s*$/.test(n.nodeValue)) sheet.removeChild(n);
+      });
+      Array.prototype.forEach.call(sheet.querySelectorAll(".sheet-head"), function (h) {
+        Array.prototype.slice.call(h.childNodes).forEach(function (n) {
+          if (n.nodeType === 3 && /^\s*\$\d+\s*$/.test(n.nodeValue)) h.removeChild(n);
+        });
+      });
+    });
+  }
+
   function bindCollapse() {
     var collapsed = {};
     try { collapsed = JSON.parse(localStorage.getItem("cb-collapsed") || "{}") || {}; } catch (e) {}
@@ -23,6 +67,8 @@
       btn.setAttribute("data-all", closed ? "closed" : "open");
       btn.setAttribute("aria-label", closed ? "Expand all" : "Collapse all");
       btn.title = closed ? "Expand all" : "Collapse all";
+      var label = btn.querySelector(".cb-all-label");
+      if (label) label.textContent = closed ? "Expand all" : "Collapse all";
     }
     sections.forEach(function (sec) {
       var d = sec.querySelector("details");
@@ -66,6 +112,9 @@
         if (hdr) hdr.remove();
         Array.prototype.forEach.call(parsed.querySelectorAll("script"), function (s) { s.remove(); });
         page.innerHTML = parsed.body.innerHTML;
+        repairSheetHeads();
+        dropStrayText();
+        upgradeIcons();
         bindCollapse();
         window.CBTheme.apply(window.CBTheme.get());
       })
